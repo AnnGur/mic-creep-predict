@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "MIC Creep Prediction: meropenem, Klebsiella pneumoniae and Acinetobacter baumannii"
+type: software
+authors:
+  - family-names: Gurina
+    given-names: Anna
+  - family-names: Kucherova
+    given-names: Inna
+repository-code: "https://github.com/AnnGur/mic-creep-predict"
+license: MIT
+version: 1.0.0
+date-released: "2026-12-25"
+abstract: "Machine learning models and aggregated outputs for predicting MIC creep (gradual upward drift of meropenem MIC values) in K. pneumoniae and A. baumannii, built for the Vivli AMR Surveillance Data Challenge 2026. Contains code and aggregated results only; isolate-level data is not included."
+keywords:
+  - antimicrobial resistance
+  - MIC creep
+  - meropenem
+  - Klebsiella pneumoniae
+  - Acinetobacter baumannii
