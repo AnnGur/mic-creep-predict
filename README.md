@@ -265,5 +265,5 @@ Raw data is **never committed**. See `.gitignore`.
 
 ## License & Data Use
 
-- **Code**: MIT
+- **Code and aggregated outputs** (`reports/`): MIT, see [LICENSE](LICENSE)
 - **Data**: Vivli AMR Register — Data Use Agreement required. Raw data must not be redistributed.
