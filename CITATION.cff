@@ -9,6 +9,14 @@ authors:
     given-names: Inna
 repository-code: "https://github.com/AnnGur/mic-creep-predict"
 license: MIT
+doi: 10.5281/zenodo.25633262
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25633263
+    description: "Version 1.0.0"
+  - type: doi
+    value: 10.5281/zenodo.25633262
+    description: "All versions (latest)"
 version: 1.0.0
 date-released: "2026-12-25"
 abstract: "Machine learning models and aggregated outputs for predicting MIC creep (gradual upward drift of meropenem MIC values) in K. pneumoniae and A. baumannii, built for the Vivli AMR Surveillance Data Challenge 2026. Contains code and aggregated results only; isolate-level data is not included."

@@ -8,6 +8,8 @@ threshold.
 
 **Live dashboard**: [mic-creep-predict.vercel.app](https://mic-creep-predict.vercel.app)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25633262.svg)](https://doi.org/10.5281/zenodo.25633262)
+
 ---
 
 ## Scientific Scope
@@ -266,4 +268,5 @@ Raw data is **never committed**. See `.gitignore`.
 ## License & Data Use
 
 - **Code and aggregated outputs** (`reports/`): MIT, see [LICENSE](LICENSE)
+- **Citation**: Gurina A, Kucherova I. MIC Creep Prediction: meropenem, *Klebsiella pneumoniae* and *Acinetobacter baumannii* (v1.0.0). Zenodo. [doi:10.5281/zenodo.25633263](https://doi.org/10.5281/zenodo.25633263). The concept DOI [10.5281/zenodo.25633262](https://doi.org/10.5281/zenodo.25633262) always resolves to the latest version. See also [CITATION.cff](CITATION.cff).
 - **Data**: Vivli AMR Register — Data Use Agreement required. Raw data must not be redistributed.
