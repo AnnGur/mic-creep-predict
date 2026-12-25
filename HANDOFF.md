@@ -143,7 +143,7 @@ A. baumannii MIC90 is at the ATLAS panel ceiling (32 mg/L) throughout all years 
 
 **Censored MIC values**: `">32"` -> 64 mg/L (next doubling dilution); `"<=0.25"` -> 0.125 mg/L (half boundary). All log2-transformed.
 
-**Lag feature** (`lag1_pct_resistant_ctry`): previous-year resistance rate in the isolate's country. Computed from full dataset using O(1) dict lookup. Fallback chain: country+prev_year -> global prev_year -> global mean. Saved as `lag_lookup.json` for API inference.
+**Lag feature** (`lag1_pct_resistant_ctry`): previous-year resistance rate in the isolate's country. Computed from full dataset using O(1) dict lookup. Fallback chain: country+prev_year -> global prev_year -> global mean. Saved as `lag_lookup.json` for API inference. Country-year cells with fewer than 10 isolates (`LAG_LOOKUP_MIN_N` in `src/features/engineer.py`) are omitted from this file because it is published in the public repo; the API then falls back to the nearest earlier published year or the global rate. Training features still use every cell.
 
 **Gene x year interactions**: KPC, NDM, OXA, VIM, IMP, GES each get a `{gene}_x_year` column = gene_pos * year. NDM/OXA emerged post-2017; KPC plateaued. Top SHAP features.
 

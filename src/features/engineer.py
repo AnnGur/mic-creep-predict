@@ -81,14 +81,27 @@ def compute_lag(df_full: pd.DataFrame, df_split: pd.DataFrame) -> pd.Series:
     return pd.Series(vals, index=df_split.index, name="lag1_pct_resistant_ctry", dtype=float)
 
 
-def build_lag_lookup(df_full: pd.DataFrame) -> dict:
+# Minimum isolates behind a published country-year rate. Cells below this are
+# omitted from the public lag lookup (small-cell suppression); the API then falls
+# back to the nearest earlier published year, or to the global rate.
+LAG_LOOKUP_MIN_N = 10
+
+
+def build_lag_lookup(df_full: pd.DataFrame, min_n: int = LAG_LOOKUP_MIN_N) -> dict:
     """
     Build a {country: {year_str: rate}} dict for API inference.
     Includes '_global' key for country-not-found fallback.
+
+    Country-year cells with fewer than `min_n` isolates are left out so the public
+    file never exposes a rate computed from a handful of isolate-level records.
+    Training features (compute_lag) are unaffected and still use every cell.
     """
     lookup: dict = {}
-    for (ctry, yr), rate in df_full.groupby(["Country", "Year"])["is_resistant"].mean().items():
-        lookup.setdefault(ctry, {})[str(int(yr))] = round(float(rate), 6)
+    grouped = df_full.groupby(["Country", "Year"])["is_resistant"].agg(["mean", "size"])
+    for (ctry, yr), row in grouped.iterrows():
+        if row["size"] < min_n:
+            continue
+        lookup.setdefault(ctry, {})[str(int(yr))] = round(float(row["mean"]), 6)
 
     lookup["_global"] = {
         str(int(yr)): round(float(r), 6)
